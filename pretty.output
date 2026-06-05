@@ -1,0 +1,65 @@
+Функция: Управление заметками # features/notes.feature:3
+  Как пользователь API, я хочу: создавать, просматривать, редактировать и удалять заметки
+  Окружение:
+  Дано сервер API запущен
+  Сценарий: Успешное создание заметки с валидными данными                   # features/notes.feature:9
+    Дано создана заметка с заголовком "Тест" и текстом "Моя первая заметка" # features/steps/notes_steps.py:17
+    Когда я отправляю запрос на создание заметки                            # features/steps/notes_steps.py:27
+    То статус ответа 200                                                    # features/steps/notes_steps.py:115
+    И ответ должен содержать заголовок "Тест" и текст "Моя первая заметка"  # features/steps/notes_steps.py:125
+
+  Сценарий: Неуспешное создание заметки без заголовка                   # features/notes.feature:15
+    Дано создана заметка с пустым заголовком и текстом "Какой-то текст" # features/steps/notes_steps.py:22
+    Когда я отправляю запрос на создание заметки                        # features/steps/notes_steps.py:27
+    То статус ответа 200                                                # features/steps/notes_steps.py:115
+
+  Сценарий: Получение списка заметок, когда заметок нет  # features/notes.feature:20
+    Когда я запрашиваю список всех заметок               # features/steps/notes_steps.py:39
+    То статус ответа 200                                 # features/steps/notes_steps.py:115
+    И список заметок пуст                                # features/steps/notes_steps.py:44
+
+  Сценарий: Получение списка заметок, когда заметки есть  # features/notes.feature:25
+    Дано существуют заметки:                              # features/steps/notes_steps.py:33
+      | title    | content      |
+      | Заметка1 | Содержимое 1 |
+      | Заметка2 | Содержимое 2 |
+    Когда я запрашиваю список всех заметок                # features/steps/notes_steps.py:39
+    То статус ответа 200                                  # features/steps/notes_steps.py:115
+    И в списке содержится 2 заметки                       # features/steps/notes_steps.py:50
+
+  Сценарий: Получение заметки по валидному id                                    # features/notes.feature:34
+    Дано существует заметка с заголовком "Заметка id" и текстом "Запомни мой id" # features/steps/notes_steps.py:58
+    И я запоминаю id этой заметки                                                # features/steps/notes_steps.py:63
+    Когда я запрашиваю заметку по запомненному id                                # features/steps/notes_steps.py:74
+    То статус ответа 200                                                         # features/steps/notes_steps.py:115
+    И ответ должен содержать заголовок "Заметка id" и текст "Запомни мой id"     # features/steps/notes_steps.py:125
+
+  Сценарий: Получение заметки по невалидному id  # features/notes.feature:41
+    Дано невалидный id заметки 000000            # features/steps/notes_steps.py:69
+    Когда я запрашиваю заметку по этому id       # features/steps/notes_steps.py:79
+    То статус ответа 404                         # features/steps/notes_steps.py:115
+
+  Сценарий: Редактирование заметки по валидному id                                   # features/notes.feature:46
+    Дано существует заметка с заголовком "Старый заголовок" и текстом "Старый текст" # features/steps/notes_steps.py:58
+    И я запоминаю id этой заметки                                                    # features/steps/notes_steps.py:63
+    Когда я обновляю заметку на заголовок "Новый заголовок" и текст "Новый текст"    # features/steps/notes_steps.py:87
+    То статус ответа 200                                                             # features/steps/notes_steps.py:115
+    И ответ должен содержать заголовок "Новый заголовок" и текст "Новый текст"       # features/steps/notes_steps.py:125
+
+  Сценарий: Редактирование заметки по невалидному id                           # features/notes.feature:53
+    Дано невалидный id заметки 000000                                          # features/steps/notes_steps.py:69
+    Когда я пытаюсь редактировать заметку на заголовок "Любой" и текст "Любой" # features/steps/notes_steps.py:92
+    То статус ответа 404                                                       # features/steps/notes_steps.py:115
+
+  Сценарий: Удаление заметки по валидному id                                           # features/notes.feature:58
+    Дано существует заметка с заголовком "Заметка для удаления" и текстом "Удали меня" # features/steps/notes_steps.py:58
+    И я запоминаю id этой заметки                                                      # features/steps/notes_steps.py:63
+    Когда я удаляю заметку                                                             # features/steps/notes_steps.py:98
+    То статус ответа 200                                                               # features/steps/notes_steps.py:115
+    И при запросе этой заметки получаю статус 404                                      # features/steps/notes_steps.py:108
+
+  Сценарий: Удаление заметки по невалидному id  # features/notes.feature:65
+    Дано невалидный id заметки 000000           # features/steps/notes_steps.py:69
+    Когда я пытаюсь удалить заметку             # features/steps/notes_steps.py:103
+    То статус ответа 404                        # features/steps/notes_steps.py:115
+

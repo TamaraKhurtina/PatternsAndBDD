@@ -1,3 +1,5 @@
-fastapi
-uvicorn
-pydantic
+behave==1.3.3
+factories==1.4.1
+fastapi==0.136.3
+pydantic==2.13.4
+Requests==2.34.2
